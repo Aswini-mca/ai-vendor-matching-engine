@@ -27,7 +27,7 @@ function RequirementForm() {
 
         guests: "",
 
-        theme: "",
+        theme: "Traditional",
 
         eventDate: ""
 
@@ -114,6 +114,7 @@ function RequirementForm() {
 
                                 onChange={handleChange}
 
+                                required
                             >
 
                                 <option>Choose...</option>
@@ -142,6 +143,8 @@ function RequirementForm() {
 
                                 onChange={handleChange}
 
+                                required
+
                             />
 
                         </Form.Group>
@@ -159,6 +162,8 @@ function RequirementForm() {
                                 type="number"
 
                                 name="budget"
+
+                                min="1"
 
                                 onChange={handleChange}
 
@@ -180,6 +185,8 @@ function RequirementForm() {
 
                                 name="guests"
 
+                                min="1"
+
                                 onChange={handleChange}
 
                             />
@@ -198,6 +205,8 @@ function RequirementForm() {
 
                                 name="theme"
 
+                                value={formData.theme}
+                                
                                 onChange={handleChange}
 
                             >
@@ -225,6 +234,8 @@ function RequirementForm() {
                                 type="date"
 
                                 name="eventDate"
+
+                                min={new Date().toISOString().split("T")[0]}
 
                                 onChange={handleChange}
 
